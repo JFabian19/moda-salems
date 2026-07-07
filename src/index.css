@@ -1,23 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
 @theme {
   /* CAMBIA AQUÍ LAS TIPOGRAFÍAS DEL MENÚ (Usa Google Fonts) */
-  --font-sans: "Nunito", "Inter", system-ui, -apple-system, sans-serif;
-  --font-title: "Chewy", sans-serif;   /* Tipografía para Títulos (ej. Chewy, Playfair, etc.) */
-  --font-category: "Fredoka", sans-serif; /* Tipografía para Categorías */
-  --font-dish: "Quicksand", sans-serif;     /* Tipografía para Platos y Precios */
-  --font-slogan: "Quicksand", sans-serif;  /* Tipografía para Eslogans/Marquee (ej. Quicksand) */
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-title: "Playfair Display", serif;   /* Tipografía para Títulos (ej. Chewy, Playfair, etc.) */
+  --font-category: "Playfair Display", serif; /* Tipografía para Categorías */
+  --font-dish: "Playfair Display", serif;     /* Tipografía para Platos y Precios */
+  --font-slogan: "Montserrat", sans-serif;  /* Tipografía para Eslogans/Marquee (ej. Quicksand) */
   
   /* CAMBIA AQUÍ LOS COLORES DEL MENÚ (Usa formato HEX) */
-  --color-primary: #E91E63;      /* Color principal de la marca (Fucsia/Magenta) */
-  --color-secondary: #8BC34A;    /* Color de acento/secundario (Verde Kiwi) */
-  --color-dark: #4A148C;         /* Color de texto oscuro principal (Morado Oscuro) */
-  --color-light: #FDF2F8;        /* Color de fondo del body (Rosa Pálido) */
+  --color-primary: #D4AF37;      /* Dorado metálico / Premium */
+  --color-secondary: #C0C0C0;    /* Plata elegante */
+  --color-dark: #050505;         /* Negro sofisticado */
+  --color-light: #F7EFE6;        /* Beige premium de fondo */
   
-  --shadow-glass: 0 8px 32px 0 rgba(233, 30, 99, 0.08);
-  --glass-bg: rgba(255, 255, 255, 0.95);
-  --glass-border: rgba(255, 255, 255, 0.4);
+  --shadow-glass: 0 8px 32px 0 rgba(212, 175, 55, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(212, 175, 55, 0.2);
 }
 
 body {

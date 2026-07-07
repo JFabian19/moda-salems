@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { ShoppingBag, Plus, Minus, ChevronRight, X, Trash2, Utensils, Facebook, MapPin, Loader2, Gift, Star } from 'lucide-react';
+import { ShoppingBag, Plus, Minus, ChevronRight, X, Trash2, Sparkles, Shirt, Facebook, MapPin, Loader2, Gift, Star } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { fetchSheetData, submitSheetData, SheetDish, SheetCategory, SHEET_ID } from './services/googleSheets';
 import { DEFAULT_MENU_DATA } from './data/menuData';
@@ -7,14 +7,14 @@ import { DEFAULT_MENU_DATA } from './data/menuData';
 // ==========================================
 // 📋 CONFIGURACIÓN DE LA PLANTILLA DEL MENÚ
 // ==========================================
-const RESTAURANTE_NAME = "Snack Tutti Frutti";
-const RESTAURANTE_SLOGAN = "Snack y Juguería Tropical";
-const WHATSAPP_NUMBER = "51942661467"; // Reemplaza con tu número de WhatsApp con código de país
+const RESTAURANTE_NAME = "Moda Salem's";
+const RESTAURANTE_SLOGAN = "Moda femenina elegante para ocasiones especiales";
+const WHATSAPP_NUMBER = "51932319295"; // Reemplaza con tu número de WhatsApp con código de país
 const FACEBOOK_URL = "";
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Puesto+E16+-+Interior+Mercado+2+-+Tarapoto";
-const LOGO_FOOTER_PATH = "/logo_tutti_frutti.png"; // Reemplaza con la ruta de tu logo en public/
-const BANNER_PATH = "/tropical_banner.png"; // Reemplaza con la ruta de tu banner en public/
-const MARQUEE_TEXT = "🍓 JUGOS FRESCOS Y NATURALES • 🌴 SABOR TROPICAL DESDE TARAPOTO • ¡PRUEBA NUESTROS ANTOJITOS DE LA SELVA! 🍍🍹 • ";
+const MAPS_URL = "";
+const LOGO_FOOTER_PATH = ""; // Reemplaza con la ruta de tu logo en public/
+const BANNER_PATH = ""; // Reemplaza con la ruta de tu banner en public/
+const MARQUEE_TEXT = "✨ MODA SALEM'S • VESTIDOS ELEGANTES • GALA, FIESTA Y OCASIONES ESPECIALES • CONSULTA TU MODELO POR WHATSAPP ✨ • ";
 // ==========================================
 
 // Mapa de imágenes locales por defecto para platos conocidos (vacío por defecto para la plantilla)
@@ -165,12 +165,10 @@ export default function App() {
   };
 
   const sendToWhatsApp = () => {
-    const total = calculateTotal();
-    let message = `*Hola ${RESTAURANTE_NAME}, deseo realizar un pedido:*\n\n`;
+    let message = `*Hola ${RESTAURANTE_NAME}, deseo consultar por los siguientes modelos de vestidos:*\n\n`;
     cart.forEach(item => {
-      message += `• ${item.cantidad} x ${item.nombre} (${item.precio})\n`;
+      message += `• ${item.cantidad} x ${item.nombre}\n`;
     });
-    message += `\n*TOTAL: S/.${total.toFixed(2)}*`;
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   };
@@ -238,7 +236,7 @@ export default function App() {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-white">
         <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
-        <p className="font-slogan text-primary font-bold tracking-widest uppercase text-xs">Cargando delicias...</p>
+        <p className="font-slogan text-primary font-bold tracking-widest uppercase text-xs">Cargando catálogo...</p>
       </div>
     );
   }
@@ -301,15 +299,15 @@ export default function App() {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.95 }}
           animate={{ 
-            boxShadow: ["0px 0px 0px 0px rgba(245,158,11,0.6)", "0px 0px 20px 8px rgba(245,158,11,0)", "0px 0px 0px 0px rgba(245,158,11,0)"] 
+            boxShadow: ["0px 0px 0px 0px rgba(212,175,55,0.6)", "0px 0px 20px 8px rgba(212,175,55,0)", "0px 0px 0px 0px rgba(212,175,55,0)"] 
           }}
           transition={{ repeat: Infinity, duration: 1.5 }}
           onClick={() => setShowBirthdayForm(true)}
-          className="w-full bg-gradient-to-r from-yellow-500 via-secondary to-amber-500 text-white py-3 px-4 rounded-2xl flex items-center justify-center gap-2 font-bold text-[10px] sm:text-[11px] uppercase tracking-wide border border-yellow-400 relative overflow-hidden group text-center"
+          className="w-full bg-gradient-to-r from-yellow-600 via-primary to-amber-600 text-white py-3 px-4 rounded-2xl flex items-center justify-center gap-2 font-bold text-[10px] sm:text-[11px] uppercase tracking-wide border border-yellow-500 relative overflow-hidden group text-center"
         >
           <div className="absolute inset-0 shimmer opacity-30 mix-blend-overlay"></div>
           <Gift size={18} className="animate-bounce shrink-0" />
-          <span>¡Ponle sabor y color a tu cumpleaños! 🍓 <span className="text-yellow-100 font-black underline">Regístrate aquí</span> y llévate un batido Tutti Frutti de cortesía para celebrar de forma tropical. 🥤🎁</span>
+          <span>¡Registra tu cumpleaños y recibe una atención especial en tu próximo vestido! 🎁✨</span>
         </motion.button>
       </div>
 
@@ -344,7 +342,7 @@ export default function App() {
           <section key={cat.id} id={`cat-${cat.id}`} className="mb-10 scroll-mt-28">
             <div className="mb-5 pt-2">
               <div className="flex items-center gap-2 mb-1">
-                <Utensils className="text-primary wave-icon" size={22} />
+                <Sparkles className="text-primary wave-icon" size={22} />
                 <h3 className="font-category font-semibold text-primary text-[26px] leading-none tracking-wide category-underline">
                   {cat.nombre}
                 </h3>
@@ -374,16 +372,14 @@ export default function App() {
                       </p>
                     )}
                     <div className="flex-1"></div>
-                    <div className="flex items-center justify-between mt-2">
-                      <span className="font-dish font-bold text-primary text-[16px] whitespace-nowrap">
-                        {dish.precio}
-                      </span>
+                    <div className="flex items-center justify-end mt-2">
                       <motion.button
                         whileTap={{ scale: 0.8 }}
                         onClick={() => addToCart(dish)}
-                        className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-primary transition-colors duration-200 shrink-0"
+                        className="px-4 py-2 bg-primary text-white rounded-full flex items-center justify-center gap-1 hover:bg-primary/95 transition-colors duration-200 shrink-0 font-sans text-[11px] font-bold shadow-sm"
                       >
-                        <Plus size={16} strokeWidth={3} />
+                        <Plus size={12} strokeWidth={3} />
+                        <span>Añadir</span>
                       </motion.button>
                     </div>
                   </div>
@@ -394,7 +390,7 @@ export default function App() {
         ))}
 
         <section className="mt-8 mb-4 border border-gray-100 bg-gray-50 rounded-3xl p-5 text-center shadow-sm">
-          <h3 className="font-title text-primary text-[22px] leading-tight mb-2">¿Cómo estuvo todo?</h3>
+          <h3 className="font-title text-primary text-[22px] leading-tight mb-2">¿Cómo estuvo tu experiencia?</h3>
           <p className="text-[11px] text-gray-500 mb-4 px-4">Ayúdanos a mejorar calificando tu experiencia con nosotros</p>
           <motion.button 
             whileTap={{ scale: 0.95 }}
@@ -402,7 +398,7 @@ export default function App() {
             className="bg-primary text-white px-6 py-3 rounded-2xl font-bold text-sm shadow-md shadow-primary/20 flex items-center justify-center gap-2 mx-auto w-full"
           >
             <Star size={18} className="fill-white" />
-            Reseña nuestra comida
+            Reseña nuestra boutique
           </motion.button>
         </section>
 
@@ -491,7 +487,6 @@ export default function App() {
                   >
                     <div className="flex-1 min-w-0">
                       <h4 className="font-dish font-semibold text-dark text-sm truncate">{item.nombre}</h4>
-                      <p className="font-dish text-xs text-primary font-bold">{item.precio}</p>
                     </div>
                     <div className="flex items-center gap-3 bg-white px-3 py-1.5 rounded-xl border border-gray-100">
                       <button onClick={() => updateQuantity(item.nombre, item.precio, -1)} className="text-gray-400">
@@ -513,8 +508,8 @@ export default function App() {
               </div>
               <div className="border-t border-dashed border-gray-200 pt-6 mb-8">
                 <div className="flex justify-between items-center">
-                  <h3 className="font-dish text-xl font-bold text-dark">Total a pagar</h3>
-                  <h3 className="font-dish text-xl font-bold text-primary">S/.{calculateTotal().toFixed(2)}</h3>
+                  <h3 className="font-dish text-xl font-bold text-dark">Precios</h3>
+                  <h3 className="font-dish text-xl font-bold text-primary">A consultar</h3>
                 </div>
               </div>
               <button
@@ -666,7 +661,7 @@ export default function App() {
                 <form onSubmit={handleReviewSubmit} className="space-y-5">
                   
                   <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 flex flex-col items-center">
-                    <p className="text-xs font-bold text-gray-500 mb-2">Atención del Mozo</p>
+                    <p className="text-xs font-bold text-gray-500 mb-2">Asesoría en Tienda</p>
                     <div className="flex gap-1">
                       {[1,2,3,4,5].map(star => (
                         <button 
@@ -681,7 +676,7 @@ export default function App() {
                   </div>
 
                   <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 flex flex-col items-center">
-                    <p className="text-xs font-bold text-gray-500 mb-2">Calidad de la Comida</p>
+                    <p className="text-xs font-bold text-gray-500 mb-2">Calidad de las Prendas</p>
                     <div className="flex gap-1">
                       {[1,2,3,4,5].map(star => (
                         <button 
